@@ -1,0 +1,340 @@
+.locations {
+  position: relative;
+  overflow: hidden;
+  padding: 120px 24px;
+  color: #f8f6ef;
+  background:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(157, 164, 127, 0.4),
+      transparent 35%
+    ),
+    linear-gradient(145deg, #59604a 0%, #414739 100%);
+}
+
+.locations::before {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+.locations__container {
+  position: relative;
+  z-index: 2;
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+.locations__label {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.58);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.locations__title {
+  margin: 0;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 0.95;
+  text-align: center;
+}
+
+.locations__title span {
+  display: block;
+  margin-top: 13px;
+  color: #dce0c9;
+  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-size: 0.66em;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+
+.locations__intro {
+  max-width: 610px;
+  margin: 31px auto 65px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.locations__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.location-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 430px;
+  padding: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(7px);
+}
+
+.location-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.location-card__number {
+  position: absolute;
+  right: 23px;
+  bottom: 5px;
+  color: rgba(255, 255, 255, 0.06);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 145px;
+  line-height: 1;
+}
+
+.location-card__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.location-card__type {
+  margin: 0;
+  color: #d9ddc7;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.location-card__time {
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+}
+
+.location-card__title {
+  position: relative;
+  z-index: 2;
+  max-width: 430px;
+  margin: 45px 0 20px;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(31px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.location-card__address {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 45px;
+  margin: 0 0 19px;
+  color: #dce0cd;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.location-card__pin {
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.location-card__description {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.location-card__button {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 47px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.location-card__button:hover {
+  color: #4b5140;
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.location-card__button span {
+  font-size: 17px;
+}
+
+.locations__transfer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 25px;
+  max-width: 760px;
+  margin: 50px auto 0;
+  padding: 27px 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.locations__transfer-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+}
+
+.locations__transfer h3 {
+  margin: 0 0 7px;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.locations__transfer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.66);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.locations__decor {
+  position: absolute;
+  width: 370px;
+  height: 370px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+}
+
+.locations__decor::before,
+.locations__decor::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 50%;
+}
+
+.locations__decor::before {
+  inset: 42px;
+}
+
+.locations__decor::after {
+  inset: 91px;
+}
+
+.locations__decor--left {
+  bottom: -210px;
+  left: -170px;
+}
+
+.locations__decor--right {
+  top: -220px;
+  right: -150px;
+}
+
+@media (max-width: 800px) {
+  .locations {
+    padding: 95px 20px;
+  }
+
+  .locations__list {
+    grid-template-columns: 1fr;
+  }
+
+  .location-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .locations {
+    padding: 80px 16px;
+  }
+
+  .locations::before {
+    inset: 12px;
+  }
+
+  .locations__title {
+    font-size: 43px;
+  }
+
+  .locations__intro {
+    margin-bottom: 45px;
+    font-size: 16px;
+  }
+
+  .location-card {
+    padding: 34px 27px;
+  }
+
+  .location-card__title {
+    margin-top: 35px;
+    font-size: 31px;
+  }
+
+  .location-card__header {
+    align-items: flex-start;
+  }
+
+  .location-card__time {
+    font-size: 20px;
+  }
+
+  .location-card__number {
+    font-size: 110px;
+  }
+
+  .locations__transfer {
+    grid-template-columns: 1fr;
+    padding-inline: 15px;
+    text-align: center;
+  }
+
+  .locations__transfer-icon {
+    margin: 0 auto;
+  }
+}

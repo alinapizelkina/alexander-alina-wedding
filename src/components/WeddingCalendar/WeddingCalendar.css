@@ -1,0 +1,173 @@
+.calendar {
+  position: relative;
+  padding: 42px 38px 38px;
+  border: 1px solid rgba(111, 118, 87, 0.28);
+  background: rgba(255, 255, 255, 0.57);
+  box-shadow: 0 24px 60px rgba(74, 77, 61, 0.08);
+}
+
+.calendar::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(111, 118, 87, 0.13);
+  pointer-events: none;
+}
+
+.calendar__save {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 18px;
+  color: #969a81;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendar__heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 28px;
+  color: #505542;
+}
+
+.calendar__heading span {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 40px;
+}
+
+.calendar__heading strong {
+  color: #8a8f71;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+
+.calendar__weekdays,
+.calendar__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar__weekdays {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(111, 118, 87, 0.18);
+}
+
+.calendar__weekdays span {
+  color: #9a9d8a;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.calendar__grid {
+  row-gap: 11px;
+}
+
+.calendar__day,
+.calendar__empty {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+}
+
+.calendar__day {
+  color: #606451;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.calendar__day--wedding {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.calendar__day--wedding::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #7d8365;
+  box-shadow: 0 6px 16px rgba(92, 98, 73, 0.25);
+}
+
+.calendar__day--wedding::after {
+  content: '♡';
+  position: absolute;
+  top: -18px;
+  right: -11px;
+  color: #7d8365;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  transform: rotate(12deg);
+}
+
+.calendar__caption {
+  position: relative;
+  z-index: 1;
+  margin: 27px 0 0;
+  padding-top: 21px;
+  border-top: 1px solid rgba(111, 118, 87, 0.18);
+  color: #92967f;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendar__caption span {
+  display: block;
+  margin-top: 7px;
+  color: #5b604b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+@media (max-width: 850px) {
+  .calendar {
+    width: min(440px, 100%);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar {
+    padding: 35px 20px 30px;
+  }
+
+  .calendar__heading span {
+    font-size: 34px;
+  }
+
+  .calendar__day,
+  .calendar__empty {
+    width: 32px;
+    height: 32px;
+  }
+
+  .calendar__day--wedding::before {
+    width: 34px;
+    height: 34px;
+  }
+}
