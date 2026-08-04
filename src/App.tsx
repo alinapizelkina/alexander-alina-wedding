@@ -9,6 +9,7 @@ import FinalSection from './components/FinalSection/FinalSection'
 import Reveal from './components/Reveal/Reveal'
 
 import './App.css'
+import Gifts from './components/Gifts/Gifts'
 
 function App() {
   return (
@@ -33,6 +34,10 @@ function App() {
 
       <Reveal>
         <DressCode />
+      </Reveal>
+
+       <Reveal>
+        <Gifts />
       </Reveal>
 
       <Reveal>
