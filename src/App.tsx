@@ -36,7 +36,7 @@ function App() {
         <DressCode />
       </Reveal>
 
-       <Reveal>
+      <Reveal>
         <Gifts />
       </Reveal>
 

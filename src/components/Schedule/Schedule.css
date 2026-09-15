@@ -1,298 +1,1023 @@
 .schedule {
   position: relative;
   overflow: hidden;
-  padding: 120px 24px;
+
+  padding: 135px 24px 145px;
+
+  color: #39463d;
+
   background:
-    linear-gradient(
-      rgba(248, 246, 239, 0.96),
-      rgba(248, 246, 239, 0.96)
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(128, 145, 112, 0.18),
+      transparent 30%
     ),
-    radial-gradient(circle at center, #ffffff 0%, #e9e7da 100%);
+    radial-gradient(
+      circle at 90% 88%,
+      rgba(184, 155, 99, 0.12),
+      transparent 28%
+    ),
+    linear-gradient(
+      180deg,
+      #f7f3e8 0%,
+      #f1eee0 54%,
+      #e8e8d9 100%
+    );
 }
+
+
+/* --------------------------------
+   BACKGROUND
+-------------------------------- */
+
+.schedule__glow {
+  position: absolute;
+
+  width: 480px;
+  height: 480px;
+
+  border-radius: 50%;
+
+  filter: blur(110px);
+
+  opacity: 0.42;
+
+  pointer-events: none;
+}
+
+.schedule__glow--top {
+  top: -270px;
+  right: -200px;
+
+  background: rgba(84, 111, 87, 0.2);
+}
+
+.schedule__glow--bottom {
+  bottom: -310px;
+  left: -210px;
+
+  background: rgba(184, 155, 99, 0.15);
+}
+
+
+/* --------------------------------
+   CONTAINER
+-------------------------------- */
 
 .schedule__container {
   position: relative;
   z-index: 2;
-  width: min(920px, 100%);
+
+  width: min(1120px, 100%);
+
   margin: 0 auto;
 }
 
-.schedule__label {
-  margin: 0 0 18px;
-  color: #93977f;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.38em;
+
+/* --------------------------------
+   HEADER
+-------------------------------- */
+
+.schedule__heading {
+  width: min(740px, 100%);
+
+  margin: 0 auto 100px;
+
   text-align: center;
+}
+
+.schedule__label {
+  margin: 0 0 22px;
+
+  color: #89927d;
+
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+
+  letter-spacing: 0.4em;
+
   text-transform: uppercase;
 }
 
 .schedule__title {
   margin: 0;
-  color: #454a3a;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(45px, 7vw, 76px);
+
+  color: #314137;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: clamp(52px, 7.5vw, 87px);
+
   font-weight: 400;
-  line-height: 0.95;
-  text-align: center;
+
+  letter-spacing: -0.035em;
+
+  line-height: 0.88;
 }
 
 .schedule__title span {
   display: block;
-  margin-top: 12px;
-  color: #7d8267;
-  font-family: 'Segoe Script', 'Brush Script MT', cursive;
-  font-size: 0.65em;
-  line-height: 1.2;
-  transform: rotate(-2deg);
+
+  margin-top: 16px;
+
+  color: #7e8b72;
+
+  font-size: 0.68em;
+
+  font-style: italic;
+
+  letter-spacing: -0.02em;
 }
 
 .schedule__intro {
-  max-width: 530px;
-  margin: 30px auto 70px;
-  color: #707362;
-  font-family: Georgia, 'Times New Roman', serif;
+  width: min(510px, 100%);
+
+  margin: 36px auto 0;
+
+  color: #737b70;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
   font-size: 17px;
-  line-height: 1.7;
-  text-align: center;
+
+  line-height: 1.8;
 }
 
-.schedule__timeline {
+
+/* --------------------------------
+   JOURNEY
+-------------------------------- */
+
+.schedule__journey {
   position: relative;
+
+  width: min(1040px, 100%);
+
+  margin: 0 auto;
 }
 
-.schedule__timeline::before {
-  content: '';
+
+/* --------------------------------
+   THREAD
+-------------------------------- */
+
+.schedule__thread {
   position: absolute;
-  top: 28px;
-  bottom: 28px;
-  left: 180px;
-  width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(111, 119, 87, 0.45) 8%,
-    rgba(111, 119, 87, 0.45) 92%,
-    transparent
-  );
+
+  top: 15px;
+  bottom: 15px;
+  left: 50%;
+
+  z-index: 0;
+
+  width: 110px;
+  height: calc(100% - 30px);
+
+  overflow: visible;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+.schedule__thread path {
+  fill: none;
+
+  stroke-linecap: round;
+}
+
+.schedule__thread-underlay {
+  stroke: rgba(180, 151, 94, 0.1);
+
+  stroke-width: 5;
+}
+
+.schedule__thread-main {
+  stroke: #b4975e;
+
+  stroke-width: 1.35;
+
+  stroke-dasharray: 1;
+
+  stroke-dashoffset: 1;
+
+  animation:
+    scheduleDraw 3.8s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+
+/* --------------------------------
+   ITEMS
+-------------------------------- */
+
+.schedule__items {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1px;
 }
 
 .schedule__item {
   position: relative;
+
   display: grid;
-  grid-template-columns: 135px 90px 1fr;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    120px
+    minmax(0, 1fr);
+
   align-items: center;
-  min-height: 155px;
+
+  min-height: 188px;
 }
 
-.schedule__time {
-  color: #535846;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 25px;
+
+/* --------------------------------
+   POINT
+-------------------------------- */
+
+.schedule__point {
+  position: relative;
+
+  grid-column: 2;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  height: 100%;
+}
+
+.schedule__point span {
+  position: relative;
+
+  z-index: 5;
+
+  width: 10px;
+  height: 10px;
+
+  border: 2px solid #f3efe3;
+
+  border-radius: 50%;
+
+  background: #b4975e;
+
+  box-shadow:
+    0 0 0 1px rgba(180, 151, 94, 0.55),
+    0 5px 14px rgba(69, 70, 50, 0.16);
+}
+
+
+/* --------------------------------
+   EVENT
+-------------------------------- */
+
+.schedule__event {
+  position: relative;
+
+  width: min(410px, 100%);
+}
+
+.schedule__item--left .schedule__event {
+  grid-column: 1;
+
+  justify-self: end;
+
+  padding-right: 42px;
+
   text-align: right;
 }
 
-.schedule__time time {
-  display: inline-block;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(114, 121, 91, 0.25);
+.schedule__item--right .schedule__event {
+  grid-column: 3;
+
+  justify-self: start;
+
+  padding-left: 42px;
+
+  text-align: left;
 }
 
-.schedule__marker {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  place-items: center;
+
+/* --------------------------------
+   SMALL CONNECTOR
+-------------------------------- */
+
+.schedule__event::after {
+  content: '';
+
+  position: absolute;
+
+  top: 48px;
+
+  width: 29px;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(180, 151, 94, 0.46)
+    );
 }
 
-.schedule__marker span {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(113, 120, 89, 0.38);
-  border-radius: 50%;
-  color: #747a5f;
-  background: #f8f6ef;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 22px;
-  box-shadow: 0 8px 22px rgba(75, 80, 61, 0.08);
+.schedule__item--left .schedule__event::after {
+  right: 4px;
 }
 
-.schedule__content {
-  position: relative;
-  padding: 27px 30px 27px 36px;
-  border-left: 1px solid rgba(114, 121, 91, 0.17);
+.schedule__item--right .schedule__event::after {
+  left: 4px;
+
+  transform: scaleX(-1);
+}
+
+
+/* --------------------------------
+   META
+-------------------------------- */
+
+.schedule__meta {
+  display: flex;
+
+  align-items: baseline;
+
+  gap: 15px;
+
+  margin-bottom: 14px;
+}
+
+.schedule__item--left .schedule__meta {
+  justify-content: flex-end;
 }
 
 .schedule__number {
-  position: absolute;
-  top: 22px;
-  right: 6px;
-  color: rgba(115, 121, 93, 0.13);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 58px;
-  line-height: 1;
-}
+  color: rgba(70, 83, 69, 0.32);
 
-.schedule__content h3 {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 11px;
-  color: #4c5140;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 28px;
-  font-weight: 400;
-}
-
-.schedule__content p {
-  position: relative;
-  z-index: 1;
-  max-width: 480px;
-  margin: 0;
-  color: #747667;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.schedule__note {
-  margin: 58px 0 0;
-  color: #929583;
   font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.19em;
+
+  font-size: 8px;
+
+  letter-spacing: 0.2em;
+}
+
+.schedule__time {
+  color: #a88950;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: clamp(23px, 3vw, 33px);
+
+  line-height: 1;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* --------------------------------
+   CONTENT
+-------------------------------- */
+
+.schedule__event h3 {
+  margin: 0;
+
+  color: #35443a;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: clamp(25px, 3vw, 37px);
+
+  font-weight: 400;
+
+  letter-spacing: -0.015em;
+
+  line-height: 1.1;
+}
+
+.schedule__event p {
+  max-width: 395px;
+
+  margin: 13px 0 0;
+
+  color: #747b70;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: 15px;
+
+  line-height: 1.68;
+}
+
+
+/* --------------------------------
+   IMPORTANT MOMENTS
+-------------------------------- */
+
+.schedule__item--accent .schedule__point span {
+  width: 15px;
+  height: 15px;
+
+  background: #855c5e;
+
+  box-shadow:
+    0 0 0 1px rgba(133, 92, 94, 0.45),
+    0 6px 16px rgba(91, 57, 59, 0.18);
+}
+.schedule__item--accent .schedule__time {
+  color: #855c5e;
+}
+
+.schedule__item--accent .schedule__event h3 {
+  color: #714e50;
+}
+
+
+/* =========================================
+   ENDING
+========================================= */
+
+.schedule__ending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;
+
+  width: min(670px, 100%);
+
+  margin: 90px auto 0;
+}
+
+.schedule__ending span {
+  width: 100%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(180, 151, 94, 0.38)
+    );
+}
+
+.schedule__ending span:last-child {
+  transform: scaleX(-1);
+}
+
+.schedule__ending p {
+  flex-shrink: 0;
+
+  margin: 0;
+
+  color: #8e9385;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 8px;
+
+  letter-spacing: 0.18em;
+
   text-align: center;
+
   text-transform: uppercase;
 }
 
-.schedule__decor {
-  position: absolute;
-  width: 340px;
-  height: 340px;
-  border: 1px solid rgba(116, 124, 90, 0.12);
-  border-radius: 50%;
-  pointer-events: none;
+
+/* =========================================
+   HOVER — DESKTOP
+========================================= */
+
+@media (hover: hover) {
+  .schedule__event {
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  .schedule__point span {
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .schedule__item:hover .schedule__event {
+    transform: translateY(-4px);
+  }
+
+  .schedule__item:hover .schedule__point span {
+    transform: scale(1.18);
+
+    box-shadow:
+      0 0 0 1px rgba(180, 151, 94, 0.55),
+      0 8px 24px rgba(69, 70, 50, 0.2);
+  }
+
+  .schedule__item--accent:hover .schedule__point span {
+    box-shadow:
+      0 0 0 1px rgba(133, 92, 94, 0.45),
+      0 8px 24px rgba(91, 57, 59, 0.22);
+  }
 }
 
-.schedule__decor::before,
-.schedule__decor::after {
-  content: '';
-  position: absolute;
-  border: 1px solid rgba(116, 124, 90, 0.1);
-  border-radius: 50%;
+
+/* =========================================
+   THREAD ANIMATION
+========================================= */
+
+@keyframes scheduleDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.schedule__decor::before {
-  inset: 40px;
-}
 
-.schedule__decor::after {
-  inset: 86px;
-}
+/* =========================================
+   TABLET
+========================================= */
 
-.schedule__decor--top {
-  top: -190px;
-  right: -130px;
-}
-
-.schedule__decor--bottom {
-  bottom: -220px;
-  left: -150px;
-}
-
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .schedule {
-    padding: 95px 20px;
+    padding:
+      115px
+      22px
+      125px;
   }
 
-  .schedule__intro {
-    margin-bottom: 55px;
-  }
-
-  .schedule__timeline::before {
-    left: 25px;
+  .schedule__heading {
+    margin-bottom: 82px;
   }
 
   .schedule__item {
-    grid-template-columns: 52px 1fr;
-    align-items: start;
-    min-height: auto;
-    margin-bottom: 40px;
+    grid-template-columns:
+      minmax(0, 1fr)
+      92px
+      minmax(0, 1fr);
+
+    min-height: 182px;
   }
 
-  .schedule__time {
-    grid-column: 2;
-    grid-row: 1;
-    margin-bottom: 10px;
-    font-size: 21px;
+  .schedule__thread {
+    width: 86px;
+  }
+
+  .schedule__item--left .schedule__event {
+    padding-right: 28px;
+  }
+
+  .schedule__item--right .schedule__event {
+    padding-left: 28px;
+  }
+
+  .schedule__event p {
+    font-size: 14px;
+  }
+
+  .schedule__event::after {
+    width: 21px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 620px) {
+  .schedule {
+    padding:
+      92px
+      17px
+      100px;
+
+    background:
+      radial-gradient(
+        circle at 100% 6%,
+        rgba(129, 145, 113, 0.16),
+        transparent 27%
+      ),
+      radial-gradient(
+        circle at 0% 88%,
+        rgba(180, 151, 94, 0.1),
+        transparent 25%
+      ),
+      linear-gradient(
+        180deg,
+        #f7f3e8 0%,
+        #edebde 100%
+      );
+  }
+
+
+  /* HEADER */
+
+  .schedule__heading {
+    margin-bottom: 70px;
+
     text-align: left;
   }
 
-  .schedule__marker {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
+  .schedule__label {
+    margin-bottom: 17px;
 
-  .schedule__marker span {
-    width: 48px;
-    height: 48px;
-  }
+    font-size: 8px;
 
-  .schedule__content {
-    grid-column: 2;
-    grid-row: 2;
-    padding: 6px 0 8px 20px;
-  }
-
-  .schedule__content h3 {
-    font-size: 25px;
-  }
-
-  .schedule__number {
-    top: -10px;
-    right: 0;
-    font-size: 46px;
-  }
-}
-
-@media (max-width: 480px) {
-  .schedule {
-    padding: 80px 16px;
+    letter-spacing: 0.3em;
   }
 
   .schedule__title {
-    font-size: 44px;
+    max-width: 350px;
+
+    font-size: clamp(
+      47px,
+      14vw,
+      64px
+    );
+
+    line-height: 0.9;
+  }
+
+  .schedule__title span {
+    margin-top: 10px;
   }
 
   .schedule__intro {
-    font-size: 16px;
+    max-width: 330px;
+
+    margin:
+      27px
+      0
+      0;
+
+    font-size: 15px;
+
+    line-height: 1.7;
   }
 
-  .schedule__timeline::before {
-    left: 23px;
+
+  /* JOURNEY */
+
+  .schedule__journey {
+    width: 100%;
+
+    margin: 0;
+  }
+
+
+ /* =========================================
+   THREAD
+========================================= */
+
+.schedule__thread {
+  position: absolute;
+
+  top: 15px;
+  bottom: 15px;
+  left: 50%;
+
+  z-index: 0;
+
+  width: 110px;
+  height: calc(100% - 30px);
+
+  overflow: visible;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+.schedule__thread path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+
+/*
+  Мягкая декоративная "тень" нити.
+  Она может чуть изгибаться, но визуально остаётся
+  достаточно деликатной.
+*/
+
+.schedule__thread-underlay {
+  stroke: rgba(180, 151, 94, 0.1);
+  stroke-width: 5;
+}
+
+
+/*
+  Основная линия.
+  Она проходит строго через центр,
+  поэтому все точки всегда находятся НА ней.
+*/
+
+.schedule__thread-main {
+  stroke: #b4975e;
+
+  stroke-width: 1.35;
+
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+
+  animation:
+    scheduleDraw 3.8s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+  /* ITEMS */
+
+  .schedule__items {
+    gap: 0;
   }
 
   .schedule__item {
-    grid-template-columns: 48px 1fr;
+    display: grid;
+
+    grid-template-columns:
+      47px
+      minmax(0, 1fr);
+
+    min-height: 183px;
   }
 
-  .schedule__marker span {
-    width: 44px;
-    height: 44px;
-    font-size: 19px;
+
+  /* POINTS */
+
+  .schedule__point,
+  .schedule__item:nth-child(2n) .schedule__point,
+  .schedule__item:nth-child(3n) .schedule__point,
+  .schedule__item:nth-child(4n) .schedule__point,
+  .schedule__item:nth-child(5n) .schedule__point {
+    grid-column: 1;
+
+    grid-row: 1;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    padding-top: 30px;
+
+    transform: none;
   }
 
-  .schedule__content {
-    padding-left: 16px;
+  .schedule__point span {
+    width: 9px;
+    height: 9px;
   }
 
-  .schedule__content h3 {
-    padding-right: 45px;
+  .schedule__item--accent .schedule__point span {
+    width: 13px;
+    height: 13px;
+  }
+
+
+  /* EVENTS */
+
+  .schedule__event,
+  .schedule__item--left .schedule__event,
+  .schedule__item--right .schedule__event {
+    grid-column: 2;
+
+    grid-row: 1;
+
+    width: 100%;
+
+    justify-self: stretch;
+
+    padding:
+      20px
+      3px
+      27px
+      15px;
+
+    text-align: left;
+  }
+
+  .schedule__item--left .schedule__meta,
+  .schedule__item--right .schedule__meta {
+    justify-content: flex-start;
+  }
+
+  .schedule__event::after {
+    display: none;
+  }
+
+
+  /* META */
+
+  .schedule__meta {
+    gap: 12px;
+
+    margin-bottom: 12px;
+  }
+
+  .schedule__number {
+    font-size: 7px;
+  }
+
+  .schedule__time {
+    font-size: clamp(
+      24px,
+      7.5vw,
+      31px
+    );
+  }
+
+
+  /* TEXT */
+
+  .schedule__event h3 {
+    max-width: 300px;
+
+    font-size: clamp(
+      24px,
+      7.7vw,
+      33px
+    );
+
+    line-height: 1.08;
+  }
+
+  .schedule__event p {
+    max-width: 315px;
+
+    margin-top: 11px;
+
+    font-size: 14px;
+
+    line-height: 1.62;
+  }
+
+
+  /* ENDING */
+
+  .schedule__ending {
+    gap: 10px;
+
+    margin-top: 62px;
+  }
+
+  .schedule__ending p {
+    max-width: 190px;
+
+    flex-shrink: 1;
+
+    font-size: 7px;
+
+    line-height: 1.5;
+  }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 420px) {
+  .schedule {
+    padding-inline: 15px;
+  }
+
+  .schedule__heading {
+    margin-bottom: 58px;
+  }
+
+  .schedule__intro {
+    font-size: 14px;
+  }
+
+  .schedule__item {
+    min-height: 174px;
+  }
+
+  .schedule__event p {
+    font-size: 13.5px;
+  }
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 370px) {
+  .schedule {
+    padding:
+      82px
+      13px
+      90px;
+  }
+
+  .schedule__thread {
+    left: 19px;
+
+    width: 29px;
+  }
+
+  .schedule__item {
+    grid-template-columns:
+      42px
+      minmax(0, 1fr);
+
+    min-height: 168px;
+  }
+
+  .schedule__event,
+  .schedule__item--left .schedule__event,
+  .schedule__item--right .schedule__event {
+    padding-left: 12px;
+  }
+
+  .schedule__time {
     font-size: 23px;
   }
 
-  .schedule__content p {
-    font-size: 15px;
+  .schedule__event h3 {
+    font-size: 25px;
+  }
+
+  .schedule__event p {
+    font-size: 13px;
+
+    line-height: 1.58;
+  }
+
+  .schedule__ending p {
+    max-width: 155px;
+
+    font-size: 6.5px;
+  }
+}
+
+
+/* =========================================
+   LARGE SCREENS
+========================================= */
+
+@media (min-width: 1400px) {
+  .schedule {
+    padding-top: 155px;
+    padding-bottom: 165px;
+  }
+
+  .schedule__heading {
+    margin-bottom: 115px;
+  }
+
+  .schedule__journey {
+    width: min(1100px, 100%);
+  }
+
+  .schedule__item {
+    min-height: 198px;
+  }
+
+  .schedule__event p {
+    font-size: 16px;
+  }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule__thread-main {
+    stroke-dashoffset: 0;
+
+    animation: none;
+  }
+
+  .schedule__event,
+  .schedule__point span {
+    transition: none;
   }
 }
