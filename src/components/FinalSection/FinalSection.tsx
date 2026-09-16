@@ -34,6 +34,26 @@ function FinalSection() {
           <span />
         </div>
 
+        <div className="final-section__photos">
+          <p className="final-section__photos-label">
+            P.S.
+          </p>
+
+          <p className="final-section__photos-text">
+            А здесь после свадьбы появятся
+            <span>фотографии нашего дня ♡</span>
+          </p>
+
+          <a
+            className="final-section__photos-link"
+
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>заглянуть сюда позже</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <a
           className="final-section__top"
           href="#top"

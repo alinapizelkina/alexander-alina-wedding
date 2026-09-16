@@ -148,6 +148,137 @@
   transform: translateY(-2px);
 }
 
+/* =========================================
+   PHOTOS AFTER THE WEDDING
+========================================= */
+
+.final-section__photos {
+  position: relative;
+
+  width: min(560px, 100%);
+
+  margin:
+    68px
+    auto
+    0;
+
+  padding:
+    38px
+    35px
+    34px;
+
+  border-top:
+    1px solid
+    rgba(176, 148, 91, 0.32);
+
+  border-bottom:
+    1px solid
+    rgba(176, 148, 91, 0.32);
+
+  text-align: center;
+}
+
+
+/* P.S. */
+
+.final-section__photos-label {
+  margin:
+    0
+    0
+    14px;
+
+  color: #a58a58;
+
+  font-family:
+    'Segoe Script',
+    'Brush Script MT',
+    cursive;
+
+  font-size: 22px;
+
+  transform: rotate(-4deg);
+}
+
+
+/* TEXT */
+
+.final-section__photos-text {
+  margin: 0;
+
+  color: #626854;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: 18px;
+
+  line-height: 1.55;
+}
+
+.final-section__photos-text span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #7b8266;
+
+  font-style: italic;
+}
+
+
+/* LINK */
+
+.final-section__photos-link {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  margin-top: 24px;
+
+  padding-bottom: 6px;
+
+  border-bottom:
+    1px solid
+    rgba(94, 101, 76, 0.42);
+
+  color: #60664f;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 8px;
+
+  letter-spacing: 0.22em;
+
+  text-decoration: none;
+
+  text-transform: uppercase;
+
+  transition:
+    gap 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.final-section__photos-link:hover {
+  gap: 19px;
+
+  color: #9a7e4c;
+
+  border-color:
+    rgba(154, 126, 76, 0.55);
+}
+
+.final-section__photos-link span:last-child {
+  font-size: 15px;
+}
+
 .final-section__button--outline:hover {
   color: #ffffff;
   background: #5d634e;
@@ -237,6 +368,38 @@
 }
 
 @media (max-width: 600px) {
+    .final-section__photos {
+    margin-top: 55px;
+
+    padding:
+      32px
+      16px
+      29px;
+  }
+
+  .final-section__photos-label {
+    font-size: 20px;
+  }
+
+  .final-section__photos-text {
+    max-width: 290px;
+
+    margin:
+      0
+      auto;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+  }
+
+  .final-section__photos-link {
+    margin-top: 22px;
+
+    font-size: 7px;
+
+    letter-spacing: 0.17em;
+  }
   .final-section {
     min-height: auto;
     padding: 95px 18px 45px;
