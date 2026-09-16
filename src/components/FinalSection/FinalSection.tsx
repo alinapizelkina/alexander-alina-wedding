@@ -34,33 +34,15 @@ function FinalSection() {
           <span />
         </div>
 
-        <div className="final-section__buttons">
-          <a className="final-section__button" href="#rsvp">
-            Заполнить анкету
-            <span aria-hidden="true">→</span>
-          </a>
-
-          <a
-            className="final-section__button final-section__button--outline"
-            href="#schedule"
-          >
-            Программа дня
-          </a>
-        </div>
-
         <a
           className="final-section__top"
           href="#top"
           aria-label="Вернуться в начало страницы"
         >
           <span>↑</span>
-          Наверх
+          Вернуться в начало страницы
         </a>
 
-        <p className="final-section__copyright">
-          {weddingData.groom} & {weddingData.bride} ·{' '}
-          {weddingData.date.year}
-        </p>
       </div>
     </footer>
   )
