@@ -1,6 +1,5 @@
 .invitation {
   position: relative;
-
   overflow: hidden;
 
   padding:
@@ -23,23 +22,17 @@
 
 .invitation__container {
   position: relative;
-
   z-index: 2;
 
-  width:
-    min(
-      1080px,
-      100%
-    );
+  width: min(1080px, 100%);
 
-  margin:
-    0 auto;
+  margin: 0 auto;
 
   display: grid;
 
   grid-template-columns:
-    1fr
-    0.85fr;
+    minmax(0, 1fr)
+    minmax(0, 0.85fr);
 
   align-items: center;
 
@@ -52,6 +45,9 @@
 ========================================= */
 
 .invitation__text {
+  min-width: 0;
+  width: 100%;
+
   color: #606352;
 
   text-align: center;
@@ -83,14 +79,14 @@
 
 
 /* =========================================
-   PERSONAL SMALL LABEL
+   PERSONAL LABEL
 ========================================= */
 
 .invitation__personal-label {
   margin:
     0
     0
-    13px !important;
+    14px !important;
 
   color: #aa8d57;
 
@@ -100,9 +96,9 @@
 
   font-size: 8px !important;
 
-  letter-spacing: 0.27em;
+  line-height: 1.3 !important;
 
-  line-height: 1 !important;
+  letter-spacing: 0.27em;
 
   text-transform: uppercase;
 }
@@ -113,7 +109,9 @@
 ========================================= */
 
 .invitation__title {
-  margin: 0;
+  width: 100%;
+
+  margin: 0 auto;
 
   color: #464b3b;
 
@@ -134,6 +132,8 @@
   line-height: 1.05;
 
   letter-spacing: -0.025em;
+
+  text-wrap: balance;
 }
 
 
@@ -142,28 +142,67 @@
 ========================================= */
 
 .invitation__title--personal {
+  width: 100%;
+
+  max-width: 650px;
+
+  margin:
+    0
+    auto;
+
+  padding:
+    0
+    8px;
+
   font-size:
     clamp(
-      45px,
-      6.5vw,
-      73px
+      43px,
+      6vw,
+      70px
     );
 
-  line-height: 0.96;
+  line-height: 0.98;
+
+  overflow-wrap: anywhere;
+  word-break: normal;
+
+  text-wrap: balance;
 }
+
+
+/*
+  Имя гостя находится непосредственно
+  внутри h2.
+
+  Span — это подпись:
+  "будем рады видеть вас"
+*/
 
 .invitation__title--personal > span {
   display: block;
 
-  margin-top: 12px;
+  width: 100%;
+
+  max-width: 520px;
+
+  margin:
+    14px
+    auto
+    0;
 
   color: #7b8268;
 
-  font-size: 0.56em;
+  font-size: 0.54em;
 
   font-style: italic;
 
-  line-height: 1.15;
+  line-height: 1.18;
+
+  letter-spacing: -0.015em;
+
+  overflow-wrap: normal;
+
+  text-wrap: balance;
 }
 
 
@@ -200,6 +239,8 @@
 }
 
 .invitation__divider-dot {
+  flex-shrink: 0;
+
   width: 5px;
   height: 5px;
 
@@ -210,7 +251,7 @@
 
 
 /* =========================================
-   BODY
+   NORMAL BODY TEXT
 ========================================= */
 
 .invitation__text > p:not(
@@ -264,6 +305,8 @@
   font-style: italic;
 
   line-height: 1.65;
+
+  text-wrap: balance;
 }
 
 
@@ -309,11 +352,13 @@
     );
 
   font-style: normal;
+
+  line-height: 1.3;
 }
 
 
 /* =========================================
-   DECOR
+   DECORATIVE LEAVES
 ========================================= */
 
 .invitation__leaf {
@@ -393,20 +438,19 @@
   }
 
   .invitation__container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 
     gap: 65px;
   }
 
   .invitation__text {
-    width:
-      min(
-        650px,
-        100%
-      );
+    width: min(650px, 100%);
 
-    margin:
-      0 auto;
+    margin: 0 auto;
+  }
+
+  .invitation__title--personal {
+    max-width: 600px;
   }
 }
 
@@ -415,34 +459,309 @@
    MOBILE
 ========================================= */
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .invitation {
     padding:
       82px
-      16px;
+      16px
+      88px;
   }
+
+  .invitation__container {
+    width: 100%;
+
+    gap: 52px;
+  }
+
+  .invitation__text {
+    width: 100%;
+    max-width: 100%;
+
+    min-width: 0;
+
+    padding: 0;
+  }
+
+
+  /* LABEL */
 
   .invitation__label {
+    margin-bottom: 17px;
+
     font-size: 8px;
+
+    letter-spacing: 0.29em;
   }
 
+
+  /* PERSONAL LABEL */
+
+  .invitation__personal-label {
+    max-width: 290px;
+
+    margin:
+      0
+      auto
+      13px !important;
+
+    padding-left: 0.27em;
+
+    font-size: 7px !important;
+
+    line-height: 1.45 !important;
+
+    letter-spacing: 0.24em;
+
+    text-align: center;
+  }
+
+
+  /* NORMAL TITLE */
+
   .invitation__title {
-    font-size: 40px;
+    width: 100%;
+
+    max-width: 100%;
+
+    font-size:
+      clamp(
+        37px,
+        10.5vw,
+        45px
+      );
+
+    line-height: 1.03;
+
+    text-align: center;
+  }
+
+
+  /* =====================================
+     GUEST NAME
+  ===================================== */
+
+  .invitation__title--personal {
+    width: 100%;
+
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    /*
+      Небольшой внутренний отступ:
+      длинное имя не касается краёв экрана.
+    */
+    padding:
+      0
+      5px;
+
+    /*
+      На телефоне размер зависит
+      от ширины экрана.
+    */
+    font-size:
+      clamp(
+        34px,
+        10.8vw,
+        48px
+      );
+
+    line-height: 1.02;
+
+    letter-spacing: -0.035em;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+    word-break: normal;
+
+    hyphens: auto;
+
+    text-wrap: balance;
+  }
+
+
+  /*
+    Подпись под именем
+  */
+
+  .invitation__title--personal > span {
+    display: block;
+
+    width: min(310px, 100%);
+
+    margin:
+      11px
+      auto
+      0;
+
+    padding:
+      0
+      4px;
+
+    font-size:
+      clamp(
+        20px,
+        6.2vw,
+        28px
+      );
+
+    line-height: 1.2;
+
+    letter-spacing: -0.015em;
+
+    overflow-wrap: normal;
+
+    word-break: normal;
+
+    hyphens: none;
+
+    text-align: center;
+
+    text-wrap: balance;
+  }
+
+
+  /* DIVIDER */
+
+  .invitation__divider {
+    gap: 10px;
+
+    margin:
+      25px
+      auto;
+  }
+
+  .invitation__divider > span:not(
+    .invitation__divider-dot
+  ) {
+    width: 38px;
+  }
+
+
+  /* BODY */
+
+  .invitation__text > p:not(
+    .invitation__label
+  ):not(
+    .invitation__signature
+  ):not(
+    .invitation__personal-label
+  ):not(
+    .invitation__personal-note
+  ) {
+    max-width: 340px;
+
+    margin-bottom: 16px;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+  }
+
+
+  /* PERSONAL NOTE */
+
+  .invitation__personal-note {
+    max-width: 315px;
+
+    margin-top: 21px;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+  }
+
+
+  /* SIGNATURE */
+
+  .invitation__signature {
+    margin-top: 31px;
+
+    font-size: 14px;
+  }
+
+  .invitation__signature span {
+    max-width: 300px;
+
+    margin:
+      9px
+      auto
+      0;
+
+    font-size:
+      clamp(
+        24px,
+        7vw,
+        31px
+      );
+
+    line-height: 1.3;
+  }
+
+
+  /* DECOR */
+
+  .invitation__leaf {
+    opacity: 0.1;
+  }
+
+  .invitation__leaf--left {
+    left: -170px;
+  }
+
+  .invitation__leaf--right {
+    right: -175px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   320–420px
+========================================= */
+
+@media (max-width: 420px) {
+  .invitation {
+    padding:
+      76px
+      14px
+      82px;
   }
 
   .invitation__title--personal {
+    /*
+      Для "Катя и Андрей"
+      и похожих вариантов.
+    */
     font-size:
       clamp(
-        42px,
-        13vw,
-        55px
+        32px,
+        10.5vw,
+        42px
       );
+
+    line-height: 1.04;
+
+    padding:
+      0
+      2px;
   }
 
   .invitation__title--personal > span {
-    margin-top: 9px;
+    width: min(285px, 100%);
 
-    font-size: 0.58em;
+    font-size:
+      clamp(
+        19px,
+        6vw,
+        25px
+      );
+  }
+
+  .invitation__personal-label {
+    max-width: 270px;
   }
 
   .invitation__text > p:not(
@@ -454,16 +773,87 @@
   ):not(
     .invitation__personal-note
   ) {
-    font-size: 15px;
+    max-width: 315px;
 
-    line-height: 1.7;
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================
+   VERY SMALL MOBILE
+   320–370px
+========================================= */
+
+@media (max-width: 370px) {
+  .invitation {
+    padding:
+      72px
+      12px
+      78px;
+  }
+
+  .invitation__title {
+    font-size: 36px;
+  }
+
+  .invitation__title--personal {
+    font-size:
+      clamp(
+        30px,
+        10vw,
+        37px
+      );
+
+    line-height: 1.05;
+
+    letter-spacing: -0.04em;
+  }
+
+  .invitation__title--personal > span {
+    width: min(260px, 100%);
+
+    margin-top: 10px;
+
+    font-size:
+      clamp(
+        18px,
+        5.8vw,
+        22px
+      );
+  }
+
+  .invitation__personal-label {
+    max-width: 240px;
+
+    font-size: 6.5px !important;
+
+    letter-spacing: 0.2em;
+  }
+
+  .invitation__divider > span:not(
+    .invitation__divider-dot
+  ) {
+    width: 32px;
+  }
+
+  .invitation__text > p:not(
+    .invitation__label
+  ):not(
+    .invitation__signature
+  ):not(
+    .invitation__personal-label
+  ):not(
+    .invitation__personal-note
+  ) {
+    max-width: 285px;
+
+    font-size: 13.5px;
   }
 
   .invitation__personal-note {
-    font-size: 14px;
-  }
+    max-width: 280px;
 
-  .invitation__leaf {
-    opacity: 0.11;
+    font-size: 13.5px;
   }
 }
