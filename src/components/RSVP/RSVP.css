@@ -1,431 +1,1038 @@
 .rsvp {
+  position: relative;
+
+  overflow: hidden;
+
+  padding:
+    120px
+    24px
+    125px;
 
   background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 255, 255, 0.22),
+      transparent 30%
+    ),
     linear-gradient(
       180deg,
       #dfe2d2 0%,
-      #d6dbc8 100%
+      #d9ddcb 100%
     );
-
-
-  padding:
-    110px 24px
-    120px;
-
-  color:
-    #59604a;
 }
 
 
+/* =========================================
+   DECORATIVE SHAPES
+========================================= */
+
+.rsvp::before {
+  content: '';
+
+  position: absolute;
+
+  top: -170px;
+  left: -135px;
+
+  width: 330px;
+  height: 620px;
+
+  border:
+    7px solid
+    rgba(91, 105, 49, 0.26);
+
+  border-right: 0;
+
+  border-radius:
+    50% 48% 56% 44%
+    /
+    41% 54% 46% 59%;
+
+  transform: rotate(12deg);
+
+  pointer-events: none;
+}
+
+.rsvp::after {
+  content: '';
+
+  position: absolute;
+
+  right: -150px;
+  bottom: -230px;
+
+  width: 390px;
+  height: 460px;
+
+  border:
+    7px solid
+    rgba(91, 105, 49, 0.24);
+
+  border-radius:
+    52% 48% 44% 56%
+    /
+    39% 44% 56% 61%;
+
+  transform: rotate(-15deg);
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   BACKGROUND WORD
+========================================= */
+
+.rsvp__background-word {
+  position: absolute;
+
+  top: 3%;
+  left: 50%;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.17
+    );
+
+  font-family:
+    'Segoe Script',
+    'Brush Script MT',
+    cursive;
+
+  font-size:
+    clamp(
+      145px,
+      21vw,
+      270px
+    );
+
+  line-height: 1;
+
+  white-space: nowrap;
+
+  transform:
+    translateX(-50%)
+    rotate(-7deg);
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
 
 .rsvp__container {
+  position: relative;
+
+  z-index: 2;
 
   width:
-    min(900px,100%);
+    min(
+      820px,
+      100%
+    );
 
   margin:
     0 auto;
 
+  text-align: center;
 }
 
 
+/* =========================================
+   HEADING
+========================================= */
 
-/* HEADER */
+.rsvp__eyebrow {
+  margin:
+    0
+    0
+    16px;
 
-
-.rsvp__header {
-
-  text-align:center;
-
-  margin-bottom:
-    60px;
-
-}
-
-
-.rsvp__label {
-
-  margin:0 0 20px;
-
+  color: #798060;
 
   font-family:
     Arial,
     sans-serif;
 
+  font-size: 10px;
 
-  font-size:9px;
+  letter-spacing: 0.38em;
 
-  letter-spacing:
-    .4em;
-
-  text-transform:
-    uppercase;
-
-
-  color:
-    #858d70;
-
+  text-transform: uppercase;
 }
 
-
-
 .rsvp__title {
+  margin: 0;
 
-  margin:0;
-
+  color: #4d543d;
 
   font-family:
     Georgia,
+    'Times New Roman',
     serif;
-
-
-  font-weight:400;
-
 
   font-size:
     clamp(
-      48px,
+      43px,
       7vw,
-      75px
+      70px
     );
 
+  font-weight: 400;
 
-  line-height:.9;
-
-
-  letter-spacing:
-    -.03em;
-
+  line-height: 0.95;
 }
-
-
 
 .rsvp__title span {
+  display: block;
 
-  display:block;
+  margin-top: 10px;
 
+  color: #758054;
 
-  margin-top:12px;
+  font-family:
+    'Segoe Script',
+    'Brush Script MT',
+    cursive;
 
+  font-size: 0.72em;
 
-  color:
-    #7b8467;
+  line-height: 1.2;
 
-
-  font-style:
-    italic;
-
+  transform: rotate(-2deg);
 }
 
-
-
-.rsvp__description {
-
-  max-width:
-    520px;
-
+.rsvp__intro {
+  max-width: 480px;
 
   margin:
-    30px auto 0;
+    27px
+    auto
+    50px;
 
+  color: #6b705f;
 
   font-family:
     Georgia,
+    'Times New Roman',
     serif;
 
+  font-size: 16px;
 
-  font-size:
-    17px;
-
-
-  line-height:
-    1.8;
-
-
-  color:
-    #6d735f;
-
+  line-height: 1.7;
 }
 
 
+/* =========================================
+   MAIN CARD
+========================================= */
 
-
-/* PAPER */
-
-
-.rsvp__paper {
-
-
-  background:
-    #f8f4ea;
-
+.rsvp__card {
+  position: relative;
 
   padding:
-    35px;
+    62px
+    60px
+    42px;
 
+  border-radius: 42px;
+
+  background: #fffdf7;
+
+  box-shadow:
+    0 28px 65px
+    rgba(60, 70, 42, 0.11);
+}
+
+.rsvp__card::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 12px;
 
   border:
     1px solid
-    rgba(
-      89,
-      96,
-      74,
-      .15
-    );
+    rgba(103, 113, 76, 0.12);
 
+  border-radius: 32px;
 
-  position:relative;
-
-
+  pointer-events: none;
 }
 
 
+/* =========================================
+   TOP
+========================================= */
 
-.rsvp__paper::before {
+.rsvp__card-top {
+  position: relative;
+
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    135px;
+
+  align-items: center;
+
+  gap: 55px;
+
+  text-align: left;
+}
 
 
-  content:"";
+/* =========================================
+   COPY
+========================================= */
+
+.rsvp__handwriting {
+  margin:
+    0
+    0
+    13px;
+
+  color: #65704e;
+
+  font-family:
+    'Segoe Script',
+    'Brush Script MT',
+    cursive;
+
+  font-size:
+    clamp(
+      27px,
+      4vw,
+      38px
+    );
+
+  line-height: 1;
+
+  transform: rotate(-3deg);
+}
+
+.rsvp__card-copy h3 {
+  margin:
+    0
+    0
+    17px;
+
+  color: #4e5542;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size:
+    clamp(
+      25px,
+      3.5vw,
+      34px
+    );
+
+  font-weight: 400;
+
+  line-height: 1.15;
+}
+
+.rsvp__card-copy > p:last-child {
+  max-width: 450px;
+
+  margin: 0;
+
+  color: #737768;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
 
 
-  position:absolute;
+/* =========================================
+   DATE
+========================================= */
 
+.rsvp__date {
+  position: relative;
 
-  inset:12px;
+  width: 125px;
+  height: 125px;
 
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
 
   border:
     1px solid
-    rgba(
-      183,
-      155,
-      99,
-      .18
-    );
+    rgba(117, 128, 84, 0.3);
 
+  border-radius: 50%;
 
+  color: #596246;
+}
 
+.rsvp__date::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 8px;
+
+  border:
+    1px solid
+    rgba(117, 128, 84, 0.1);
+
+  border-radius: 50%;
+}
+
+.rsvp__date span {
+  position: relative;
+
+  z-index: 1;
+
+  font-family:
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  font-size: 42px;
+
+  line-height: 1;
+}
+
+.rsvp__date small {
+  position: relative;
+
+  z-index: 1;
+
+  margin-top: 8px;
+
+  color: #939982;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 7px;
+
+  letter-spacing: 0.2em;
 }
 
 
+/* =========================================
+   QUESTIONS
+========================================= */
 
-.rsvp__paper-top {
+.rsvp__questions {
+  position: relative;
 
+  z-index: 2;
 
-  position:relative;
+  display: grid;
 
+  grid-template-columns:
+    repeat(4, 1fr);
 
-  z-index:2;
+  margin-top: 52px;
 
-
-  display:flex;
-
-
-  justify-content:
-    space-between;
-
-
-  align-items:center;
-
-
-  padding-bottom:
-    22px;
-
-
-  margin-bottom:
-    25px;
-
+  border-top:
+    1px solid
+    rgba(105, 116, 77, 0.17);
 
   border-bottom:
     1px solid
-    rgba(
-      89,
-      96,
-      74,
-      .15
-    );
-
+    rgba(105, 116, 77, 0.17);
 }
 
+.rsvp__question {
+  position: relative;
 
+  min-height: 108px;
 
-.rsvp__paper-top span {
+  display: flex;
 
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    18px
+    10px;
+}
+
+.rsvp__question:not(:last-child)::after {
+  content: '';
+
+  position: absolute;
+
+  top: 22%;
+  right: 0;
+  bottom: 22%;
+
+  width: 1px;
+
+  background:
+    rgba(105, 116, 77, 0.14);
+}
+
+.rsvp__question span {
+  color: #aa8e59;
 
   font-family:
     Arial,
     sans-serif;
 
+  font-size: 7px;
 
-  font-size:
-    9px;
-
-
-  letter-spacing:
-    .3em;
-
-
+  letter-spacing: 0.16em;
 }
 
+.rsvp__question p {
+  margin:
+    8px
+    0
+    0;
 
-
-.rsvp__initials {
-
-
-  width:
-    50px;
-
-  height:
-    50px;
-
-
-  border:
-    1px solid
-    #b79b63;
-
-
-  border-radius:
-    50%;
-
-
-  display:flex;
-
-
-  justify-content:center;
-
-  align-items:center;
-
+  color: #68705b;
 
   font-family:
     Georgia,
+    'Times New Roman',
     serif;
 
+  font-size: 13px;
 
-  color:
-    #9b8150;
+  line-height: 1.35;
 
+  text-align: center;
 }
 
 
+/* =========================================
+   ACTION
+========================================= */
 
-/* FORM */
+.rsvp__action {
+  position: relative;
 
+  z-index: 2;
 
-.rsvp__form {
-
-
-  position:relative;
-
-
-  z-index:2;
-
-
-  overflow:hidden;
-
-
-  background:white;
-
-
-
+  margin-top: 43px;
 }
 
+.rsvp__button {
+  min-width: 245px;
+  min-height: 52px;
 
+  display: inline-flex;
 
-.rsvp__form iframe {
+  align-items: center;
+  justify-content: center;
 
+  gap: 18px;
 
-  display:block;
+  padding:
+    0
+    27px;
 
+  border:
+    1px solid
+    #626b4e;
 
-  width:100%;
+  color: #fffdf7;
 
-
-  min-height:
-    1700px;
-
-
-  border:none;
-
-
-}
-
-
-
-/* FOOTER */
-
-
-.rsvp__footer {
-
-
-  margin-top:
-    55px;
-
-
-  display:flex;
-
-
-  align-items:center;
-
-
-  gap:20px;
-
-
-}
-
-
-
-.rsvp__footer span {
-
-
-  height:1px;
-
-
-  flex:1;
-
-
-  background:
-    rgba(
-      183,
-      155,
-      99,
-      .4
-    );
-
-}
-
-
-
-.rsvp__footer p {
-
-
-  margin:0;
-
-
-  max-width:
-    300px;
-
-
-  text-align:center;
-
+  background: #626b4e;
 
   font-family:
     Arial,
     sans-serif;
 
+  font-size: 9px;
 
-  font-size:
-    8px;
+  letter-spacing: 0.21em;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.rsvp__button:hover {
+  color: #596246;
+
+  background: transparent;
+
+  transform: translateY(-2px);
+}
+
+.rsvp__button-arrow {
+  display: inline-block;
+
+  font-size: 18px;
+
+  transition:
+    transform 0.35s ease;
+}
+
+.rsvp__button-arrow--open {
+  transform: rotate(180deg);
+}
+
+.rsvp__action > p {
+  margin:
+    13px
+    0
+    0;
+
+  color: #999d8c;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 7px;
+
+  letter-spacing: 0.17em;
+
+  text-transform: uppercase;
+}
 
 
-  letter-spacing:
-    .2em;
+/* =========================================
+   FORM AREA
+========================================= */
+
+.rsvp__form-area {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 52px;
+
+  padding-top: 34px;
+
+  border-top:
+    1px solid
+    rgba(105, 116, 77, 0.17);
+
+  animation:
+    rsvp-form-show
+    0.6s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
 
 
-  text-transform:
-    uppercase;
+/* =========================================
+   FORM DIVIDER
+========================================= */
+
+.rsvp__form-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.rsvp__form-heading span {
+  width: 55px;
+  height: 1px;
+
+  background:
+    rgba(170, 142, 89, 0.36);
+}
+
+.rsvp__form-heading p {
+  margin: 0;
+
+  color: #8a7550;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 7px;
+
+  letter-spacing: 0.22em;
+}
 
 
-  color:
-    #737a65;
+/* =========================================
+   GOOGLE FORM
+========================================= */
+
+.rsvp__google-form {
+  position: relative;
+
+  overflow: hidden;
+
+  width: 100%;
+
+  background: #ffffff;
+
+  border:
+    1px solid
+    rgba(93, 104, 76, 0.13);
+}
+
+.rsvp__google-form-frame {
+  display: block;
+
+  width: 100%;
+
+  min-height: 1900px;
+
+  border: 0;
+
+  background: #ffffff;
+}
 
 
+/* =========================================
+   PRIVACY
+========================================= */
+
+.rsvp__privacy {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 420px;
+
+  margin:
+    31px
+    auto
+    0;
+
+  color: #9a9d8c;
+
+  font-family:
+    Arial,
+    sans-serif;
+
+  font-size: 7px;
+
+  letter-spacing: 0.15em;
+
+  line-height: 1.55;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes rsvp-form-show {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 760px) {
+  .rsvp {
+    padding:
+      100px
+      20px;
+  }
+
+  .rsvp__card {
+    padding:
+      55px
+      42px
+      40px;
+  }
+
+  .rsvp__card-top {
+    grid-template-columns:
+      minmax(0, 1fr)
+      115px;
+
+    gap: 35px;
+  }
+
+  .rsvp__date {
+    width: 110px;
+    height: 110px;
+  }
+
+  .rsvp__date span {
+    font-size: 37px;
+  }
+
+  .rsvp__questions {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .rsvp__question:nth-child(2)::after {
+    display: none;
+  }
+
+  .rsvp__question:nth-child(-n + 2) {
+    border-bottom:
+      1px solid
+      rgba(105, 116, 77, 0.14);
+  }
+
+  .rsvp__google-form-frame {
+    min-height: 2050px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+  .rsvp {
+    padding:
+      82px
+      15px
+      88px;
+  }
+
+  .rsvp::before,
+  .rsvp::after {
+    border-width: 5px;
+  }
+
+  .rsvp__background-word {
+    top: 5%;
+
+    font-size: 145px;
+  }
+
+  .rsvp__eyebrow {
+    font-size: 8px;
+
+    letter-spacing: 0.3em;
+  }
+
+  .rsvp__title {
+    font-size: 43px;
+  }
+
+  .rsvp__intro {
+    margin-bottom: 40px;
+
+    font-size: 14px;
+  }
+
+
+  /* CARD */
+
+  .rsvp__card {
+    padding:
+      43px
+      22px
+      35px;
+
+    border-radius: 31px;
+  }
+
+  .rsvp__card::before {
+    inset: 8px;
+
+    border-radius: 24px;
+  }
+
+
+  /* TOP */
+
+  .rsvp__card-top {
+    grid-template-columns: 1fr;
+
+    gap: 29px;
+
+    text-align: center;
+  }
+
+  .rsvp__date {
+    grid-row: 1;
+
+    width: 105px;
+    height: 105px;
+
+    margin: 0 auto;
+  }
+
+  .rsvp__handwriting {
+    font-size: 29px;
+  }
+
+  .rsvp__card-copy h3 {
+    font-size: 25px;
+  }
+
+  .rsvp__card-copy > p:last-child {
+    font-size: 13.5px;
+
+    line-height: 1.65;
+  }
+
+
+  /* QUESTIONS */
+
+  .rsvp__questions {
+    margin-top: 40px;
+  }
+
+  .rsvp__question {
+    min-height: 94px;
+
+    padding:
+      15px
+      6px;
+  }
+
+  .rsvp__question p {
+    font-size: 11.5px;
+  }
+
+
+  /* BUTTON */
+
+  .rsvp__action {
+    margin-top: 36px;
+  }
+
+  .rsvp__button {
+    width: min(280px, 100%);
+
+    min-width: 0;
+
+    padding:
+      0
+      18px;
+  }
+
+
+  /* FORM */
+
+  .rsvp__form-area {
+    margin-top: 42px;
+
+    padding-top: 29px;
+  }
+
+  .rsvp__google-form {
+    /*
+      Позволяем форме почти полностью
+      использовать ширину карточки.
+    */
+
+    margin:
+      0
+      -10px;
+
+    width:
+      calc(100% + 20px);
+  }
+
+  .rsvp__google-form-frame {
+    min-height: 2200px;
+  }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 370px) {
+  .rsvp {
+    padding-inline: 12px;
+  }
+
+  .rsvp__card {
+    padding:
+      40px
+      18px
+      32px;
+  }
+
+  .rsvp__title {
+    font-size: 40px;
+  }
+
+  .rsvp__questions {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp__question {
+    min-height: 75px;
+  }
+
+  .rsvp__question:not(:last-child) {
+    border-bottom:
+      1px solid
+      rgba(105, 116, 77, 0.14);
+  }
+
+  .rsvp__question::after {
+    display: none;
+  }
+
+  .rsvp__google-form-frame {
+    min-height: 2250px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp__form-area {
+    animation: none;
+  }
+
+  .rsvp__button,
+  .rsvp__button-arrow {
+    transition: none;
+  }
 }
