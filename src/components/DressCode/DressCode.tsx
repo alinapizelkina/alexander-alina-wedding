@@ -141,7 +141,7 @@ function DressCode() {
               </span>
 
               <h3 className="dress-code__important-title">
-                Белый цвет — только для невесты
+                Белый цвет - только для невесты
               </h3>
 
               <p className="dress-code__description">
@@ -158,7 +158,7 @@ function DressCode() {
           </article>
 
           <p className="dress-code__final-note">
-            Главное украшение праздника — ваше хорошее настроение
+            Главное украшение праздника - ваше хорошее настроение
           </p>
         </div>
       </div>

@@ -35,24 +35,7 @@ function RSVP() {
 
 
 
-        <div className="rsvp__paper">
-
-
-          <div className="rsvp__paper-top">
-
-            <span>
-              16 · 07 · 27
-            </span>
-
-
-            <div className="rsvp__initials">
-              АА
-            </div>
-
-          </div>
-
-
-
+     
           <div className="rsvp__form">
 
             <iframe
@@ -64,10 +47,6 @@ function RSVP() {
             </iframe>
 
           </div>
-
-
-        </div>
-
 
 
         <footer className="rsvp__footer">
