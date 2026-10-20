@@ -99,7 +99,7 @@ function FinalSection() {
             <span className="final-section__photo-corner final-section__photo-corner--top" aria-hidden="true" />
             <img src="/images/couple.jpg" alt="Александр и Алина вместе"
               width="853" height="1280" loading="lazy" decoding="async" />
-            <figcaption>а теперь мы вместе ♡</figcaption>
+            <figcaption>Дальше только вместе ♡</figcaption>
             <span className="final-section__photo-corner final-section__photo-corner--bottom" aria-hidden="true" />
           </figure>
           <Lovebirds />
