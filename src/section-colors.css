@@ -1,0 +1,74 @@
+/* Alternating section backgrounds. The original cover is independent. */
+.page .invitation,
+.page .dress-code,
+.page .rsvp {
+  background: #727b53;
+}
+.page .countdown,
+.page .locations,
+.page .gifts {
+  background: #f8f6ef;
+  color: #50583f;
+}
+
+.invitation .invitation__text,
+.invitation .invitation__title,
+.invitation .invitation__title--personal > span,
+.invitation .invitation__signature,
+.invitation .invitation__signature span {
+  color: #fffbed;
+}
+.invitation .invitation__label { color: #e5e8d4; }
+.invitation .invitation__divider > span { background: #e5e8d4; }
+.invitation .invitation__leaf { opacity: .12; }
+.invitation .invitation__leaf::before { background: #fffbed; }
+.invitation .invitation__leaf::after { border-color: #fffbed; }
+.invitation .calendar { background: #fffdf7; box-shadow: 0 24px 60px #35402420; }
+
+.countdown .countdown__title,
+.countdown .countdown__number,
+.countdown .countdown__finished { color: #50583f; }
+.countdown .countdown__title span { color: #78835c; }
+.countdown .countdown__label,
+.countdown .countdown__item-label,
+.countdown .countdown__date,
+.countdown .countdown__separator { color: #737d5e; }
+.countdown.countdown::before { border-color: #7a856336; }
+.countdown .countdown__item { background: #fffdf7; border-color: #7a85633d; }
+.countdown .countdown__item::before { border-color: #7a85631f; }
+.countdown .countdown__date span { background: #7a856350; }
+.countdown .countdown__circle,
+.countdown .countdown__circle::before,
+.countdown .countdown__circle::after { border-color: #7a856318; }
+
+.locations .locations__title { color: #50583f; }
+.locations .locations__title span { color: #78835c; }
+.locations .locations__label,
+.locations .locations__intro { color: #737d5e; }
+.locations.locations::before { border-color: #7a856336; }
+.locations .location-card { border-color: #7a856330; box-shadow: 0 18px 45px #434b3810; }
+.locations .locations__transfer { border-color: #7a856340; }
+.locations .locations__transfer-icon { color: #596448; border-color: #7a856350; }
+.locations .locations__transfer h3 { color: #50583f; }
+.locations .locations__transfer p { color: #737d5e; }
+.locations .locations__decor,
+.locations .locations__decor::before,
+.locations .locations__decor::after { border-color: #7a856318; }
+
+.dress-code .dress-code__title,
+.rsvp .rsvp__title { color: #fffbed; }
+.dress-code .dress-code__title span,
+.rsvp .rsvp__title span { color: #e5e8d4; }
+.dress-code .dress-code__eyebrow,
+.rsvp .rsvp__eyebrow,
+.rsvp .rsvp__intro { color: #e5e8d4; }
+.dress-code.dress-code::before,
+.dress-code.dress-code::after,
+.rsvp.rsvp::before,
+.rsvp.rsvp::after { border-color: #c8d0af40; }
+
+.gifts .gifts__title { color: #50583f; }
+.gifts .gifts__title span { color: #78835c; }
+.gifts .gifts__eyebrow { color: #737d5e; }
+.gifts.gifts::before { border-color: #7a856336; }
+.gifts .gifts__card { box-shadow: 0 20px 55px #434b3812; border: 1px solid #7a856326; }

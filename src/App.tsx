@@ -10,6 +10,7 @@ import Reveal from './components/Reveal/Reveal'
 
 import './App.css'
 import Gifts from './components/Gifts/Gifts'
+import './section-colors.css'
 
 function App() {
   return (

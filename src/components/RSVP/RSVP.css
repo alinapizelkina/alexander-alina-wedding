@@ -98,9 +98,7 @@
     );
 
   font-family:
-    'Segoe Script',
-    'Brush Script MT',
-    cursive;
+    var(--font-script);
 
   font-size:
     clamp(
@@ -172,9 +170,7 @@
   color: #4d543d;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size:
     clamp(
@@ -196,9 +192,7 @@
   color: #758054;
 
   font-family:
-    'Segoe Script',
-    'Brush Script MT',
-    cursive;
+    var(--font-script);
 
   font-size: 0.72em;
 
@@ -218,9 +212,7 @@
   color: #6b705f;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size: 16px;
 
@@ -302,9 +294,7 @@
   color: #65704e;
 
   font-family:
-    'Segoe Script',
-    'Brush Script MT',
-    cursive;
+    var(--font-script);
 
   font-size:
     clamp(
@@ -327,9 +317,7 @@
   color: #4e5542;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size:
     clamp(
@@ -351,9 +339,7 @@
   color: #737768;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size: 15px;
 
@@ -407,9 +393,7 @@
   z-index: 1;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size: 42px;
 
@@ -513,9 +497,7 @@
   color: #68705b;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size: 13px;
 
@@ -1035,4 +1017,25 @@
   .rsvp__button-arrow {
     transition: none;
   }
+}
+.rsvp__reply-art {
+  position: relative;
+  width: 155px;
+  max-width: 100%;
+  justify-self: center;
+  color: #74804f;
+  text-align: center;
+  transform: rotate(4deg);
+}
+.rsvp__reply-art svg { display: block; width: 100%; height: auto; }
+.rsvp__reply-art > span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-script);
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  .rsvp__reply-art { grid-row: 1; width: 140px; }
 }

@@ -40,7 +40,7 @@
 .countdown__title {
   margin: 0;
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: clamp(42px, 7vw, 76px);
   font-weight: 400;
   line-height: 1;
@@ -50,7 +50,7 @@
   display: block;
   margin-top: 8px;
   color: #daddc8;
-  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-family: var(--font-script);
   font-size: 0.74em;
   transform: rotate(-2deg);
 }
@@ -83,7 +83,7 @@
   position: relative;
   z-index: 1;
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: clamp(42px, 6vw, 70px);
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -106,7 +106,7 @@
   right: -19px;
   z-index: 3;
   color: rgba(255, 255, 255, 0.55);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 30px;
   transform: translateY(-70%);
 }
@@ -118,7 +118,7 @@
   gap: 18px;
   margin-top: 46px;
   color: rgba(255, 255, 255, 0.77);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 16px;
   letter-spacing: 0.08em;
 }
@@ -132,7 +132,7 @@
 .countdown__finished {
   margin: 60px auto 0;
   color: #ffffff;
-  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-family: var(--font-script);
   font-size: clamp(30px, 5vw, 50px);
   line-height: 1.4;
 }

@@ -48,12 +48,18 @@ function RSVP() {
             </div>
 
             <div
-              className="rsvp__date"
+              className="rsvp__reply-art"
               aria-hidden="true"
             >
-              <span>16</span>
-
-              <small>07 · 27</small>
+              <svg viewBox="0 0 160 170" fill="none" stroke="currentColor"
+                strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M24 65 80 26l56 39v75H24ZM24 65l56 43 56-43M24 140l40-43m72 43-40-43" />
+                <path fill="#fffdf7" d="M40 77V35h80v42l-40 31Z" />
+                <path d="M56 49h30m-30 9h48M56 85l8 7 13-16" />
+                <path d="m96 85-7-7c-7-7 3-13 7-6 4-7 14-1 7 6Z" />
+                <path d="M33 158c30-5 64-5 94 0M133 27l6-6m-2 18h9M119 17V8" />
+              </svg>
+              <span>ждем вашего ответа</span>
             </div>
           </div>
 

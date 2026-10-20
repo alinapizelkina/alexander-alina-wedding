@@ -43,7 +43,7 @@
 .final-section__title {
   margin: 0;
   color: #464b3b;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: clamp(45px, 7vw, 78px);
   font-weight: 400;
   line-height: 0.98;
@@ -53,7 +53,7 @@
   display: block;
   margin-top: 12px;
   color: #7d8366;
-  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-family: var(--font-script);
   font-size: 0.68em;
   line-height: 1.2;
   transform: rotate(-2deg);
@@ -63,7 +63,7 @@
   max-width: 610px;
   margin: 32px auto 52px;
   color: #727566;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 18px;
   line-height: 1.75;
 }
@@ -74,13 +74,13 @@
   justify-content: center;
   gap: 24px;
   color: #4c5140;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: clamp(35px, 6vw, 60px);
 }
 
 .final-section__ampersand {
   color: #858b6d;
-  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-family: var(--font-script);
   font-size: 0.7em;
   transform: rotate(-8deg);
 }
@@ -190,9 +190,7 @@
   color: #a58a58;
 
   font-family:
-    'Segoe Script',
-    'Brush Script MT',
-    cursive;
+    var(--font-script);
 
   font-size: 22px;
 
@@ -208,9 +206,7 @@
   color: #626854;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size: 18px;
 
@@ -447,4 +443,141 @@
     width: 290px;
     height: 290px;
   }
+}
+/* A small animated illustration, kept separate from the original text. */
+.final-section__lovebirds { width: min(340px, 85%); margin: -28px auto 22px; color: #7d8965; pointer-events: none; }
+.final-section__lovebirds > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.final-section__bird { transform-origin: 154px 157px; animation: final-bird-nuzzle 5.5s ease-in-out infinite; }
+.final-section__wing { transform-box: fill-box; transform-origin: 80% 20%; animation: final-wing-flutter 5.5s ease-in-out infinite; }
+.final-section__heart { transform-box: fill-box; transform-origin: center; animation: final-heart-rise 5.5s ease-in-out infinite; }
+.final-section__heart--small { animation-delay: -2.2s; }
+.final-section__glimmer { animation: final-soft-glimmer 4s ease-in-out infinite; }
+.final-section__lovebirds :is(.final-section__bird, .final-section__wing, .final-section__heart, .final-section__glimmer) { animation-play-state: paused; }
+.final-section[data-animated='true'] .final-section__lovebirds :is(.final-section__bird, .final-section__wing, .final-section__heart, .final-section__glimmer) { animation-play-state: running; }
+@keyframes final-bird-nuzzle {
+  0%, 100% { transform: rotate(0deg); }
+  42%, 58% { transform: rotate(10deg); }
+}
+@keyframes final-wing-flutter {
+  0%, 35%, 65%, 100% { transform: rotate(0deg); }
+  43%, 57% { transform: rotate(-9deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes final-heart-rise {
+  0%, 100% { transform: translateY(2px) scale(.95); opacity: .7; }
+  50% { transform: translateY(-9px) scale(1.07); opacity: 1; }
+}
+@keyframes final-soft-glimmer {
+  0%, 100% { opacity: .2; }
+  50% { opacity: .65; }
+}
+@media (max-width: 600px) {
+  .final-section__lovebirds { width: min(275px, 90%); margin-top: -25px; margin-bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .final-section__lovebirds :is(.final-section__bird, .final-section__wing, .final-section__heart, .final-section__glimmer) { animation: none; }
+}
+
+.final-section__portrait {
+  position: relative;
+  width: min(310px, 75%);
+  margin: 0 auto 46px;
+  padding: 10px 10px 22px;
+  border: 1px solid #d9d8c7;
+  background: #fffdf7;
+  box-shadow: 0 16px 40px #434b3820;
+  transform: rotate(-2deg);
+}
+.final-section__portrait::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  width: 72px;
+  height: 23px;
+  top: -10px;
+  left: calc(50% - 36px);
+  background: #d9d0b6a6;
+  transform: rotate(6deg);
+}
+.final-section__portrait img { display: block; width: 100%; height: auto; }
+.final-section__calendar { gap: 12px; font-size: 11px; letter-spacing: .1em; border-radius: 2px; }
+.final-section__calendar svg { width: 22px; height: 22px; flex-shrink: 0; }
+.final-section__calendar:focus-visible { outline: 2px solid #5d634e; outline-offset: 5px; }
+@media (max-width: 600px) {
+  .final-section__portrait { width: min(270px, 80%); padding: 8px 8px 18px; margin-bottom: 38px; }
+}
+
+.final-section__album {
+  position: relative;
+  isolation: isolate;
+  width: min(600px, 100%);
+  margin: 42px auto 14px;
+  padding: 20px 0 100px;
+}
+.final-section__album-sheet {
+  position: absolute;
+  z-index: -1;
+  top: 30px;
+  left: 50%;
+  width: 340px;
+  height: 490px;
+  border: 1px solid #b5bea047;
+  background: repeating-linear-gradient(0deg, transparent 0 25px, #7d896514 25px 26px), #e4e8d7;
+  box-shadow: 0 10px 25px #434b380c;
+  transform: translateX(-50%) rotate(6deg);
+}
+.final-section__album .final-section__portrait {
+  width: 330px;
+  max-width: 75%;
+  margin: 0 auto;
+  padding: 12px 12px 0;
+  transform: rotate(-4deg);
+  box-shadow: 0 22px 45px #434b3826;
+}
+.final-section__album .final-section__portrait::before { display: none; }
+.final-section__portrait figcaption {
+  padding: 17px 0 19px;
+  color: #717c59;
+  font: 24px/1.4 var(--font-script);
+}
+.final-section__photo-corner {
+  position: absolute;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  background: #d9ceaf;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.final-section__photo-corner--top { top: 8px; left: 8px; }
+.final-section__photo-corner--bottom { bottom: 72px; right: 8px; transform: rotate(180deg); }
+.final-section__album-sprig {
+  position: absolute;
+  width: 140px;
+  height: auto;
+  left: 5%;
+  bottom: 85px;
+  z-index: -1;
+  color: #929d76;
+  transform: rotate(-28deg);
+  opacity: .7;
+}
+.final-section__album .final-section__lovebirds {
+  position: absolute;
+  width: 230px;
+  max-width: 46%;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  transform: rotate(5deg);
+}
+@media (max-width: 600px) {
+  .final-section__album { padding-top: 12px; padding-bottom: 82px; }
+  .final-section__album .final-section__portrait { width: 280px; max-width: 80%; padding: 9px 9px 0; }
+  .final-section__album-sheet { width: 82%; max-width: 285px; height: auto; aspect-ratio: 2 / 3; top: 20px; }
+  .final-section__portrait figcaption { font-size: 21px; padding: 14px 0 16px; }
+  .final-section__photo-corner { width: 30px; height: 30px; }
+  .final-section__photo-corner--top { top: 6px; left: 6px; }
+  .final-section__photo-corner--bottom { bottom: 62px; right: 6px; }
+  .final-section__album-sprig { width: 100px; left: 0; bottom: 65px; }
+  .final-section__album .final-section__lovebirds { width: 185px; max-width: 54%; right: -5px; bottom: 0; }
 }

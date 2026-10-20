@@ -40,7 +40,7 @@
 .locations__title {
   margin: 0;
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: clamp(44px, 7vw, 76px);
   font-weight: 400;
   line-height: 0.95;
@@ -51,7 +51,7 @@
   display: block;
   margin-top: 13px;
   color: #dce0c9;
-  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-family: var(--font-script);
   font-size: 0.66em;
   line-height: 1.2;
   transform: rotate(-2deg);
@@ -61,7 +61,7 @@
   max-width: 610px;
   margin: 31px auto 65px;
   color: rgba(255, 255, 255, 0.72);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 17px;
   line-height: 1.7;
   text-align: center;
@@ -96,7 +96,7 @@
   right: 23px;
   bottom: 5px;
   color: rgba(255, 255, 255, 0.06);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 145px;
   line-height: 1;
 }
@@ -121,7 +121,7 @@
 
 .location-card__time {
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 22px;
 }
 
@@ -131,7 +131,7 @@
   max-width: 430px;
   margin: 45px 0 20px;
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: clamp(31px, 4vw, 44px);
   font-weight: 400;
   line-height: 1.1;
@@ -146,7 +146,7 @@
   min-height: 45px;
   margin: 0 0 19px;
   color: #dce0cd;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -162,7 +162,7 @@
   max-width: 440px;
   margin: 0 0 30px;
   color: rgba(255, 255, 255, 0.68);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 15px;
   line-height: 1.7;
 }
@@ -221,14 +221,14 @@
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 50%;
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 26px;
 }
 
 .locations__transfer h3 {
   margin: 0 0 7px;
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 23px;
   font-weight: 400;
 }
@@ -236,7 +236,7 @@
 .locations__transfer p {
   margin: 0;
   color: rgba(255, 255, 255, 0.66);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 15px;
   line-height: 1.65;
 }
@@ -337,4 +337,73 @@
   .locations__transfer-icon {
     margin: 0 auto;
   }
+}
+/* Photographs mounted on warm paper, echoing the opening portrait. */
+.location-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  background: #fffdf7;
+  border-color: #fffdf7;
+  box-shadow: 0 18px 45px #20251d20;
+  backdrop-filter: none;
+}
+.location-card::before { display: none; }
+.location-card__photo { margin: 0; }
+.location-card__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.location-card__photo figcaption {
+  padding: 14px 8px 16px;
+  color: #737b61;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  border-bottom: 1px solid #747b5e26;
+}
+.location-card__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 26px 20px 22px;
+}
+.location-card__number { color: #747b5e0d; pointer-events: none; }
+.location-card__header { align-items: flex-start; gap: 16px; }
+.location-card__type { color: #697456; line-height: 1.65; letter-spacing: 0.14em; }
+.location-card__time { color: #596246; flex-shrink: 0; }
+.location-card__title { color: #454d38; margin: 25px 0 18px; font-size: clamp(29px, 3vw, 38px); }
+.location-card__address { color: #657052; overflow-wrap: anywhere; }
+.location-card__description { color: #6d735f; }
+.location-card__entrance {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  margin: 0 0 26px;
+  padding: 18px;
+  color: #4c583e;
+  background: #e9ecde;
+  border-left: 2px solid #7a8563;
+}
+.location-card__entrance > span { font-size: 27px; }
+.location-card__entrance h4 { margin: 0 0 7px; font-size: 18px; font-weight: 400; }
+.location-card__entrance p { margin: 0; font-size: 15px; line-height: 1.65; }
+.location-card__button {
+  align-self: flex-start;
+  margin-top: auto;
+  color: #515e41;
+  border-color: #737e5f70;
+}
+.location-card__button:hover { color: #fffdf7; background: #596448; }
+.location-card__button:focus-visible { outline: 2px solid #596448; outline-offset: 4px; }
+@media (max-width: 520px) {
+  .location-card { padding: 9px; }
+  .location-card__body { padding: 23px 13px 18px; }
+  .location-card__type { font-size: 10px; }
+  .location-card__entrance { padding: 15px 12px; }
 }

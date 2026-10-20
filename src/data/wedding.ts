@@ -6,6 +6,10 @@ export interface ScheduleItem {
 }
 
 export interface LocationItem {
+    image: string
+    imageAlt: string
+    imageCaption: string
+    entranceNote?: string
     type: string
     time: string
     title: string
@@ -105,6 +109,10 @@ export const weddingData = {
 
     locations: [
         {
+            image: '/images/palace.jpg',
+            imageAlt: 'Фасад и главный вход во Дворец бракосочетания в Саранске',
+            imageCaption: 'Здесь мы станем семьей',
+            entranceNote: undefined,
             type: 'Церемония',
             time: '12:45',
             title: 'Дворец бракосочетания',
@@ -116,6 +124,10 @@ export const weddingData = {
             ,
         },
         {
+            image: '/images/sad.jpg',
+            imageAlt: 'Главное здание загородного клуба «Сад» с вывеской над входом',
+            imageCaption: 'Главное здание клуба для ориентира',
+            entranceNote: 'Наш праздник пройдет в летнем банкетном зале. Это каменное сооружение справа от входа в главное здание.',
             type: 'Праздничный банкет с выездной церемонией',
             time: '15:45',
             title: 'Загородный клуб «Сад»',

@@ -26,6 +26,13 @@ function Locations() {
               className="location-card"
               key={location.title}
             >
+              <figure className="location-card__photo">
+                <img src={location.image} alt={location.imageAlt}
+                  loading="lazy" decoding="async" width="1200" height="900" />
+                <figcaption>{location.imageCaption}</figcaption>
+              </figure>
+
+              <div className="location-card__body">
               <div className="location-card__number">
                 {String(index + 1).padStart(2, '0')}
               </div>
@@ -53,6 +60,16 @@ function Locations() {
                 {location.description}
               </p>
 
+              {location.entranceNote && (
+                <aside className="location-card__entrance">
+                  <span aria-hidden="true">↱</span>
+                  <div>
+                    <h4>Как найти наш зал</h4>
+                    <p>{location.entranceNote}</p>
+                  </div>
+                </aside>
+              )}
+
               <a
                 className="location-card__button"
                 href={location.mapUrl}
@@ -62,6 +79,7 @@ function Locations() {
                 Открыть на карте
                 <span aria-hidden="true">↗</span>
               </a>
+              </div>
             </article>
           ))}
         </div>
@@ -77,6 +95,8 @@ function Locations() {
             <p>
               В 13:40 от Дворца бракосочетания будет организован
               общий трансфер до загородного клуба «Сад».
+              {' '}В 21:40 будет организован обратный трансфер
+              от клуба к Дворцу бракосочетания в Саранске.
             </p>
           </div>
         </div>

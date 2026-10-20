@@ -116,9 +116,7 @@
   color: #464b3b;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size:
     clamp(
@@ -174,7 +172,7 @@
   Имя гостя находится непосредственно
   внутри h2.
 
-  Span — это подпись:
+  Span - это подпись:
   "будем рады видеть вас"
 */
 
@@ -271,9 +269,7 @@
     18px;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size: 17px;
 
@@ -296,9 +292,7 @@
   color: #8d704f;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size: 16px;
 
@@ -323,9 +317,7 @@
   color: #747960;
 
   font-family:
-    Georgia,
-    'Times New Roman',
-    serif;
+    var(--font-serif);
 
   font-size: 16px;
 
@@ -340,9 +332,7 @@
   color: #62674f;
 
   font-family:
-    'Segoe Script',
-    'Brush Script MT',
-    cursive;
+    var(--font-script);
 
   font-size:
     clamp(
@@ -549,7 +539,7 @@
 
     /*
       Небольшой внутренний отступ:
-      длинное имя не касается краёв экрана.
+      длинное имя не касается краев экрана.
     */
     padding:
       0
@@ -719,7 +709,7 @@
 
 /* =========================================
    SMALL MOBILE
-   320–420px
+   320-420px
 ========================================= */
 
 @media (max-width: 420px) {
@@ -782,7 +772,7 @@
 
 /* =========================================
    VERY SMALL MOBILE
-   320–370px
+   320-370px
 ========================================= */
 
 @media (max-width: 370px) {
