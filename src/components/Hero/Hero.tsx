@@ -82,7 +82,7 @@ function Hero() {
 
               <img
                 className="hero__children"
-                src="/images/children.png"
+                src={`${import.meta.env.BASE_URL}images/children.png`}
                 alt="Александр и Алина в детстве"
               />
             </div>

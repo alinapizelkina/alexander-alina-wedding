@@ -97,7 +97,7 @@ function FinalSection() {
           </svg>
           <figure className="final-section__portrait">
             <span className="final-section__photo-corner final-section__photo-corner--top" aria-hidden="true" />
-            <img src="/images/couple.jpg" alt="Александр и Алина вместе"
+            <img src={`${import.meta.env.BASE_URL}images/couple.jpg`} alt="Александр и Алина вместе"
               width="853" height="1280" loading="lazy" decoding="async" />
             <figcaption>Дальше только вместе ♡</figcaption>
             <span className="final-section__photo-corner final-section__photo-corner--bottom" aria-hidden="true" />

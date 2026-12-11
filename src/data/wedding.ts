@@ -109,7 +109,7 @@ export const weddingData = {
 
     locations: [
         {
-            image: '/images/palace.jpg',
+            image: `${import.meta.env.BASE_URL}images/palace.jpg`,
             imageAlt: 'Фасад и главный вход во Дворец бракосочетания в Саранске',
             imageCaption: 'Здесь мы станем семьей',
             entranceNote: undefined,
@@ -124,7 +124,7 @@ export const weddingData = {
             ,
         },
         {
-            image: '/images/sad.jpg',
+            image: `${import.meta.env.BASE_URL}images/sad.jpg`,
             imageAlt: 'Главное здание загородного клуба «Сад» с вывеской над входом',
             imageCaption: 'Главное здание клуба для ориентира',
             entranceNote: 'Наш праздник пройдет в летнем банкетном зале. Это каменное сооружение справа от входа в главное здание.',
